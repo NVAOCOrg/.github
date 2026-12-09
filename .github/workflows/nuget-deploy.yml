@@ -12,7 +12,7 @@ jobs:
       - name: Build Package
         run: dotnet pack --configuration Release -o ./
       - name: Upload
-        uses: actions/upload-artifact@7.0.2
+        uses: actions/upload-artifact@v7.0.2
         with:
           path: '*.nupkg'
           archieve: false
