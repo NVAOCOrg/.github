@@ -1,0 +1,19 @@
+on:
+  workflow_call:
+
+jobs:
+  deploy-as-nuget:
+    runs-on: "development"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Restore Dependencies
+        run: dotnet restore
+      - name: Build Package
+        run: dotnet pack --configuration Release -o ./
+      - name: Upload
+        uses: actions/upload-artifact@7.0.2
+        with:
+          path: *.nupkg
+          archieve: false
+  
