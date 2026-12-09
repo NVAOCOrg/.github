@@ -12,6 +12,8 @@ jobs:
         uses: actions/checkout@v4
       - name: Restore Dependencies
         run: dotnet restore
+      - name: Build Library
+        run: dotnet build -c Release
       - name: Build Package
         run: dotnet pack --configuration Release -o ./
       - name: Upload
