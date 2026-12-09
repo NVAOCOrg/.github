@@ -14,6 +14,6 @@ jobs:
       - name: Upload
         uses: actions/upload-artifact@7.0.2
         with:
-          path: *.nupkg
+          path: '*.nupkg'
           archieve: false
   
